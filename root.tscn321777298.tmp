@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://j5ylltbkvldv"]
+
+[ext_resource type="Script" uid="uid://dqc6ap1w2123g" path="res://root.gd" id="1_pq8q7"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vho56"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pq8q7"]
+sky_top_color = Color(0.42627835, 0.370488, 0.80231774, 1)
+sky_horizon_color = Color(0.91330725, 0.533607, 0.4950682, 1)
+ground_bottom_color = Color(0.08848325, 0.004799797, 0.16403669, 1)
+
+[sub_resource type="Sky" id="Sky_pyidc"]
+sky_material = SubResource("ProceduralSkyMaterial_pq8q7")
+
+[sub_resource type="Environment" id="Environment_vvh5c"]
+background_mode = 2
+sky = SubResource("Sky_pyidc")
+
+[node name="Root" type="Node3D"]
+script = ExtResource("1_pq8q7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_vho56")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_vvh5c")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+
+[node name="XRController3D_left" type="XRController3D" parent="XROrigin3D"]
+tracker = &"left_hand"
+
+[node name="XRController3D_right" type="XRController3D" parent="XROrigin3D"]
+tracker = &"right_hand"
