@@ -1,60 +1,60 @@
-# Godot XR Handtracking toolkit
+Markdown
+# Standalone Launcher - User Guide
 
-![Hand Recognization Demo](demos/hand_recognization.gif)
-![Picking Object Demo](demos/picking.gif)
+This guide provides instructions on how to launch the mixed-reality environment and utilize the interaction system for movement and object manipulation.
 
-## GENERAL INFORMATION
+## 🚀 How to Launch
 
-- Latest tested Godot version: v4.2.1.stable.official.b09f793f5
-- Tested headset: Meta Quest 2
+### For Standalone Hardware (ARM64)
+To run the project on standalone Linux/ARM64 devices (such as the Raspberry Pi CM5), use the provided shell script to initialize the environment and the binary:
+```bash
+chmod +x standalone-launcher.sh
+./standalone-launcher.sh
+For Development (PC)
+Open the Godot Engine v4.5.
 
-You can find the example scene in example/example.tscn
+Import the project.godot file.
 
-This is a stripped-down version of a full game.
-You can find it here:
-<https://github.com/RevolNoom/Galaxy-Warrior-Training>
+Press F5 to run the main.tscn scene.
 
-## WHAT THIS TOOLKIT PROVIDES
+Ensure the XrSimulator is enabled in the Autoload settings for testing without a headset.
 
-### **Modules to work with hand poses:**
+🎮 Movement & Locomotion
+The project uses a synchronized PlayerBody and XROrigin3D system to ensure smooth movement without tracking drift.
 
-- PoseRecordingRoom: Create your own templates of hand poses as JSON, and use them for recognization.
+Jumping
+Action: Press the Action Button (typically the 'A' button or designated jump trigger) on your XR Controller.
 
- ![Hand Pose Recording Room](demos/hand_pose_recording_room.jpg)
+Physics: The system applies a vertical impulse to the PlayerBody. You must be grounded to initiate a jump.
 
-- HandPoseMatcher: Match tracked-hand pose to a pose from JSON templates in realtime.
+Turning
+Snap Turning: Use the Right Joystick (Left/Right) to rotate your view in fixed increments.
 
-### **Module for object picking:**
+Smooth Turning: Can be configured in the XRToolsUserSettings to provide continuous rotation.
 
-- XRPickArea: Defines where object can be picked and what hand pose allows picking.
+🖐 Interactions & Hand Tracking
+The project utilizes the XR_EXT_hand_tracking extension to provide joint-level data for controller-free interaction.
 
-- XRHandSnap: Helps snapping object's transform to hand's when object is picked.
+Grabbing Objects
+How to Grab: Reach toward a "Pickable" object and close your hand (Grip gesture) or press the Grip Trigger.
 
-- XRPickupFunction: Attach to OpenXRHand's Skeleton. Supports 3 pickup modes:
+Physics Alignment: Objects will snap to your hand’s XRHandSnap points for realistic positioning.
 
-  - *On pose change*: Change your hand pose to one of XRPickupArea pickup poses to pick up object. Useful for grabbing gesture.
+Releasing: Open your hand or release the trigger to drop the object with inherited velocity.
 
-- *On touch*: Touches the XRPickArea and hand pose is one of touch-pick poses, the object gets picked up.
-  
-- *Ranged pickup*: Work like *On pose change*, but use Raycast.  
+Poking (UI Interaction)
+Index Finger Poke: The index finger is mapped via a BoneAttachment3D to a function_poke node.
 
-- XRPickableRigidBody: Defines picked-up behaviors. You can customize its picked-up movement here to fit your needs.
+Action: Move your physical index finger tip into a 3D UI element (on Collision Layer 2) to "press" buttons or interact with sliders.
 
-## WHAT THIS TOOLKIT LACKS
+Ranged Pointer
+Point and Click: If an object is out of reach, use the ranged_pointer (activated by pointing your palm or finger) to select distant items.
 
-- Pickup doesn't work with controllers.
-- Closest-object highlighting.
-- Good physics for hand.
+🛠 Technical Configuration
+Rendering: The project uses the Mobile Renderer for optimal performance on standalone hardware.
 
-## CREDITS
+Physics Layers:
 
-**3D assets licensed under Creative Commons Attribution:**
-- JoeLudwig's hand model: https://github.com/JoeLudwig/xrsandbox/tree/master/projects/xrsandbox/assets/models/valve_hand_models
-- "DC-15" - KO71K
+Layer 1: Environment / Static World.
 
-**Sound effects:** Pixabay
-
-Ideas and implementations inspired by these two awesome Godot XR toolkits:
-
-- <https://github.com/patrykkalinowski/godot-xr-kit>
-- <https://github.com/GodotVR/godot-xr-tools>
+Layer 2: Interactable Buttons and UI.
